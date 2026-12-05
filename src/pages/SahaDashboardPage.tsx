@@ -183,7 +183,9 @@ export function SahaDashboardPage() {
             </div>
             <div>
               <div className="flex items-center gap-1.5">
-                <span className="font-display text-base font-semibold">LifeSakhi Saha</span>
+                <a href={SAHA_APP_CONFIG.websiteUrl} className="font-display text-base font-semibold hover:underline">
+                  LifeSakhi <span className="text-emerald-200/70 font-normal">|</span> Saha
+                </a>
                 {isVerified && <ShieldCheck className="size-3.5 text-emerald-300" />}
               </div>
               <p className="text-[11px] text-emerald-100/90">{profile?.full_name || "Care Companion"} · {profile?.city || "South India"}</p>
