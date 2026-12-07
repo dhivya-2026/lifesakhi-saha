@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { supabase } from "../lib/supabase";
+import { PasswordInput } from "../components/PasswordInput";
 
 export function RegisterPage() {
   const [form, setForm] = useState({ fullName: "", phone: "", city: "Bengaluru", email: "", password: "", qualifications: "" });
@@ -37,7 +38,7 @@ export function RegisterPage() {
             <input required value={form.city} onChange={(e) => setForm({ ...form, city: e.target.value })} placeholder="Preferred City *" className="w-full h-11 rounded-xl border border-stone-300 px-3 text-sm" />
             <input required value={form.qualifications} onChange={(e) => setForm({ ...form, qualifications: e.target.value })} placeholder="Qualifications / Nursing Cert *" className="w-full h-11 rounded-xl border border-stone-300 px-3 text-sm" />
             <input type="email" required value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="Email *" className="w-full h-11 rounded-xl border border-stone-300 px-3 text-sm" />
-            <input type="password" required minLength={8} value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} placeholder="Password (min 8 chars) *" className="w-full h-11 rounded-xl border border-stone-300 px-3 text-sm" />
+            <PasswordInput required minLength={8} autoComplete="new-password" value={form.password} onChange={(e) => setForm({ ...form, password: e.target.value })} placeholder="Password (min 8 chars) *" />
             <button type="submit" className="w-full h-11 rounded-xl bg-emerald-700 text-white font-semibold text-sm">Submit Saha Application</button>
           </form>
         )}

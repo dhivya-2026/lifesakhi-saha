@@ -12,8 +12,10 @@ import {
   ClipboardCheck,
   ShieldCheck,
   Phone,
+  KeyRound,
 } from "lucide-react";
 import { supabase, SAHA_APP_CONFIG } from "../lib/supabase";
+import { ChangePasswordModal } from "../components/ChangePasswordModal";
 
 export function canAcceptOperationalShifts(verificationStatus?: string | null): boolean {
   return verificationStatus === "verified";
@@ -31,6 +33,7 @@ export function SahaDashboardPage() {
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [incidentDesc, setIncidentDesc] = useState("");
   const [incidentCat, setIncidentCat] = useState("delay");
+  const [pwModalOpen, setPwModalOpen] = useState(false);
 
   async function loadSahaData() {
     if (!supabase) return;
@@ -203,12 +206,23 @@ export function SahaDashboardPage() {
             >
               {profile?.availability_status || "available"}
             </button>
+            <button
+              type="button"
+              onClick={() => setPwModalOpen(true)}
+              className="p-2 rounded-full bg-white/10 hover:bg-white/20"
+              title="Change Password"
+              aria-label="Change Password"
+            >
+              <KeyRound className="size-4" />
+            </button>
             <button onClick={handleSignOut} className="p-2 rounded-full bg-white/10 hover:bg-white/20" title="Sign Out">
               <LogOut className="size-4" />
             </button>
           </div>
         </div>
       </header>
+
+      <ChangePasswordModal open={pwModalOpen} onClose={() => setPwModalOpen(false)} />
 
       <main className="max-w-xl mx-auto p-4 space-y-4">
         {!isVerified && (
