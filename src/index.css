@@ -7,6 +7,7 @@
   --ls-primary-soft: #E8F1EE;
   --ls-sand: #EDE0D4;
   --ls-terracotta: #C46A4E;
+  --ls-gold: #D9A94D;
 }
 
 body {
@@ -24,4 +25,20 @@ body {
   border: 1px solid #E8E2D9;
   border-radius: 1.25rem;
   box-shadow: 0 2px 12px rgba(31, 43, 40, 0.04);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #1F4E46;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

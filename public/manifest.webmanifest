@@ -1,0 +1,10 @@
+{
+  "name": "LifeSakhi Saha",
+  "short_name": "LifeSakhi Saha",
+  "description": "LifeSakhi Professional Workforce & Service Operations Workspace for Verified Sahas",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#1F4E46",
+  "orientation": "portrait-primary"
+}
